@@ -77,7 +77,7 @@ public class StarterBotAuto extends OpMode
      * enough to make a successful throw.
      */
     public final int LAUNCHER_TARGET_VELOCITY = 1400;
-    public final int LAUNCHER_MIN_VELOCITY = 1300;
+    public final int LAUNCHER_MIN_VELOCITY = 1350;
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -168,8 +168,8 @@ public class StarterBotAuto extends OpMode
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
+        leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntake");
+        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntake");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -182,6 +182,7 @@ public class StarterBotAuto extends OpMode
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+        leftIntakeServo.setDirection(CRServo.Direction.REVERSE);
 
         /*
          * Here we reset the encoders on our drive motors before we start moving.
