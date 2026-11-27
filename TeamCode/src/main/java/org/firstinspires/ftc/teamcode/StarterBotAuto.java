@@ -90,7 +90,7 @@ public class StarterBotAuto extends OpMode
      */
     final double DRIVE_SPEED = 0.5;
     final double ROTATE_SPEED = 0.2;
-    final double WHEEL_DIAMETER_MM = 96;
+    final double WHEEL_DIAMETER_MM = 104;
     final double ENCODER_TICKS_PER_REV = 537.7;
     final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
     final double TRACK_WIDTH_MM = 402;
