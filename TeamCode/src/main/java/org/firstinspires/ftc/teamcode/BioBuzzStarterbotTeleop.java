@@ -76,7 +76,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      * 1 tick/revolution=~2.1RPM (still do calculation tho)
      */
     public final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1300; //1250=~2679RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
