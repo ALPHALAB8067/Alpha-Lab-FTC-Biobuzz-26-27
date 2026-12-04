@@ -269,14 +269,14 @@ public class StarterBotAuto extends OpMode
         switch (autonomousState) {
             case LAUNCH:
                 launch(true);
-                if(autoTimer.seconds() > 10){
+                if(autoTimer.seconds() > 5){
                     launch(false);
                     intakePower = 0;
                     autonomousState = AutonomousState.DRIVE;
                 }
                 break;
             case DRIVE:
-                if(drive(DRIVE_SPEED, -120, DistanceUnit.MM, 2)){
+                if(drive(DRIVE_SPEED, -500, DistanceUnit.MM, 2)){
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
