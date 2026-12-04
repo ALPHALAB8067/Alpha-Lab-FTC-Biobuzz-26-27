@@ -73,9 +73,10 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      * We pass the target velocity variable to our motor to set the goal. We use the min velocity
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
+     * 1 tick/revolution=~2.1RPM (still do calculation tho)
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1400;
-    public final int LAUNCHER_MIN_VELOCITY = 1300;
+    public final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -277,6 +278,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          */
         if (gamepad1.right_bumper) {
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+        } else if (gamepad1.left_bumper) {
+            windmillServo.setPower(-1);
         } else {
             launcher.setVelocity(0);
         }
