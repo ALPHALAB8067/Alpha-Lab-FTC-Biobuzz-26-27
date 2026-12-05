@@ -198,7 +198,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         telemetry.addData("Motors", "leftFront (%.2f), rightFront (%.2f), " +
                 "leftBack (%.2f), rightBack (%.2f)", leftFrontPower, rightFrontPower, leftBackPower, rightBackPower);
         telemetry.addLine();
-        telemetry.addData("Velocity laucndher", launcher.getVelocity());
+        telemetry.addData("Velocity launcher", launcher.getVelocity());
         telemetry.update();
 
         mecanumDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);

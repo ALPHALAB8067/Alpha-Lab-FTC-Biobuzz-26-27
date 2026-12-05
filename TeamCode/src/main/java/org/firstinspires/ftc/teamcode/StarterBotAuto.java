@@ -76,8 +76,8 @@ public class StarterBotAuto extends OpMode
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1400;
-    public final int LAUNCHER_MIN_VELOCITY = 1350;
+    public final int LAUNCHER_TARGET_VELOCITY = 1300;
+    public final int LAUNCHER_MIN_VELOCITY = 1250;
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -269,15 +269,17 @@ public class StarterBotAuto extends OpMode
         switch (autonomousState) {
             case LAUNCH:
                 launch(true);
-                if(autoTimer.seconds() > 5){
+                if(autoTimer.seconds() > 10){
                     launch(false);
                     intakePower = 0;
                     autonomousState = AutonomousState.DRIVE;
                 }
                 break;
             case DRIVE:
-                if(drive(DRIVE_SPEED, -500, DistanceUnit.MM, 2)){
-                    autonomousState = AutonomousState.COMPLETE;
+                if(drive(DRIVE_SPEED, -85, DistanceUnit.INCH, 1)){//switch -85 back to -96 when testing auto or when auto is good
+                    //if(rotate(ROTATE_SPEED,90,AngleUnit.DEGREES,1)){
+                       //if(drive(DRIVE_SPEED,-48,DistanceUnit.INCH,1)){
+                            autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
             case COMPLETE:
