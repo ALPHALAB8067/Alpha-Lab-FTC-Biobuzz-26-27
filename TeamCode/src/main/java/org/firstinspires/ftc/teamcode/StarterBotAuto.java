@@ -76,8 +76,8 @@ public class StarterBotAuto extends OpMode
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1300;
-    public final int LAUNCHER_MIN_VELOCITY = 1250;
+    public final int LAUNCHER_TARGET_VELOCITY = 1300;//was 1300
+    public final int LAUNCHER_MIN_VELOCITY = 1250;//was 1250
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -130,7 +130,9 @@ public class StarterBotAuto extends OpMode
      */
     private enum AutonomousState {
         LAUNCH,
-        DRIVE,
+        FIRST_DRIVE,
+        FIRST_ROTATE,
+        SECOND_DRIVE,
         COMPLETE
     }
 
@@ -272,14 +274,32 @@ public class StarterBotAuto extends OpMode
                 if(autoTimer.seconds() > 10){
                     launch(false);
                     intakePower = 0;
-                    autonomousState = AutonomousState.DRIVE;
+                    autonomousState = AutonomousState.FIRST_DRIVE;
                 }
                 break;
-            case DRIVE:
-                if(drive(DRIVE_SPEED, -85, DistanceUnit.INCH, 1)){//switch -85 back to -96 when testing auto or when auto is good
-                    //if(rotate(ROTATE_SPEED,90,AngleUnit.DEGREES,1)){
-                       //if(drive(DRIVE_SPEED,-48,DistanceUnit.INCH,1)){
-                            autonomousState = AutonomousState.COMPLETE;
+            case FIRST_DRIVE:
+                if(drive(DRIVE_SPEED, -96, DistanceUnit.INCH, 0)){//switch -85 back to -96 when testing auto or when auto is good
+                        leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                            rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                                leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                                    rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                                        autoTimer.reset();
+                                            autonomousState=autonomousState.FIRST_ROTATE;
+                }
+                break;
+            case FIRST_ROTATE:
+                if(rotate(ROTATE_SPEED, 135, AngleUnit.DEGREES, 0)){//will fix rotation later
+                    leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                        rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                            leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                                rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+                                    autoTimer.reset();
+                                        autonomousState=autonomousState.SECOND_DRIVE;
+                }
+                break;
+            case SECOND_DRIVE:
+                if(drive(DRIVE_SPEED, -46, DistanceUnit.INCH, 0)){
+                    autonomousState=autonomousState.COMPLETE;
                 }
                 break;
             case COMPLETE:
