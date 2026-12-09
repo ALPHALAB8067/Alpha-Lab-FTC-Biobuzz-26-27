@@ -189,10 +189,7 @@ public class StarterBotAuto extends OpMode
         /*
          * Here we reset the encoders on our drive motors before we start moving.
          */
-        leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        stopAndResetEncoders();
 
         /*
          * Setting zeroPowerBehavior to BRAKE enables a "brake mode." This causes the motor to
@@ -279,22 +276,16 @@ public class StarterBotAuto extends OpMode
                 break;
             case FIRST_DRIVE:
                 if(drive(DRIVE_SPEED, -96, DistanceUnit.INCH, 0)){//switch -85 back to -96 when testing auto or when auto is good
-                        leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                            rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                                leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                                    rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                                        autoTimer.reset();
-                                            autonomousState=autonomousState.FIRST_ROTATE;
+                    stopAndResetEncoders();
+                    autoTimer.reset();
+                    autonomousState=autonomousState.FIRST_ROTATE;
                 }
                 break;
             case FIRST_ROTATE:
                 if(rotate(ROTATE_SPEED, 135, AngleUnit.DEGREES, 0)){//will fix rotation later
-                    leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                        rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                            leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                                rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                                    autoTimer.reset();
-                                        autonomousState=autonomousState.SECOND_DRIVE;
+                    stopAndResetEncoders();
+                    autoTimer.reset();
+                    autonomousState=autonomousState.SECOND_DRIVE;
                 }
                 break;
             case SECOND_DRIVE:
@@ -448,6 +439,13 @@ public class StarterBotAuto extends OpMode
         }
 
         return (driveTimer.seconds() > holdSeconds);
+    }
+
+    void stopAndResetEncoders(){
+        leftFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightFrontDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        leftBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        rightBackDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 }
 
