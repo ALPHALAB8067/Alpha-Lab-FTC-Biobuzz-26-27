@@ -60,8 +60,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private DcMotor rightBackDrive;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftIntakeServo = null;
-    private CRServo rightIntakeServo = null;
+    private CRServo leftFlowerServo = null;
+    private CRServo rightFlowerServo = null;
     private CRServo windmillServo = null;
 
     /*
@@ -75,21 +75,22 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      * enough to make a successful throw.
      * 1 tick/revolution=~2.1RPM (still do calculation tho)
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
+    private final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
+    private final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
+    private final double FLOWER_POWER = 0.5;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
      * choose to declare these variables inside the arcadeDrive() function, instead we declare them
      * here so that we can access them in our main loop for telemetry.
      */
-    double leftFrontPower;
-    double leftBackPower;
-    double rightFrontPower;
-    double rightBackPower;
+    private double leftFrontPower;
+    private double leftBackPower;
+    private double rightFrontPower;
+    private double rightBackPower;
 
     // Create a variable to set to the intake.
-    double intakePower;
+    private double intakePower;
 
     /*
      * Code to run ONCE when the driver hits INIT
@@ -109,8 +110,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntake");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntake");
+        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlower");
+        rightFlowerServo = hardwareMap.get(CRServo.class, "rightFlower");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -123,7 +124,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftIntakeServo.setDirection(CRServo.Direction.REVERSE);
+        leftFlowerServo.setDirection(CRServo.Direction.REVERSE);
+        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Setting zeroPowerBehavior to BRAKE enables a "brake mode". This causes the motor to
@@ -150,16 +152,9 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftIntakeServo.setPower(0);
-        rightIntakeServo.setPower(0);
+        leftFlowerServo.setPower(0);
+        rightFlowerServo.setPower(0);
         windmillServo.setPower(0);
-
-        /*
-         * Much like our drivetrain motors, we set the right intake servo to reverse so that both
-         * servos work to pull elements into the intake.
-         */
-        rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Tell the driver that initialization is complete.
@@ -231,8 +226,17 @@ public class BioBuzzStarterbotTeleop extends OpMode {
          * variable before we write it to our motor and servos.
          */
         intake.setPower(intakePower);
-        leftIntakeServo.setPower(intakePower);
-        rightIntakeServo.setPower(intakePower);
+
+        if (gamepad1.a) {
+            leftFlowerServo.setPower(-FLOWER_POWER);
+            rightFlowerServo.setPower(-FLOWER_POWER);
+        } else if (gamepad1.b) {
+            leftFlowerServo.setPower(FLOWER_POWER);
+            rightFlowerServo.setPower(FLOWER_POWER);
+        } else {
+            leftFlowerServo.setPower(0);
+            rightFlowerServo.setPower(0);
+        }
 
         /*
          * Show motor powers on the Driver Station via telemetry.

@@ -76,8 +76,8 @@ public class StarterBotAuto extends OpMode
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1300;//was 1300
-    public final int LAUNCHER_MIN_VELOCITY = 1250;//was 1250
+    private final int LAUNCHER_TARGET_VELOCITY = 1300;//was 1300
+    private final int LAUNCHER_MIN_VELOCITY = 1250;//was 1250
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -88,16 +88,16 @@ public class StarterBotAuto extends OpMode
      * robot. Track width is used to determine the amount of linear distance each wheel needs to
      * travel to create a specified rotation of the robot.
      */
-    final double DRIVE_SPEED = 0.5;
-    final double ROTATE_SPEED = 0.2;
-    final double WHEEL_DIAMETER_MM = 104;
-    final double ENCODER_TICKS_PER_REV = 537.7;
-    final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
-    final double TRACK_WIDTH_MM = 402;
+    private final double DRIVE_SPEED = 0.5;
+    private final double ROTATE_SPEED = 0.2;
+    private final double WHEEL_DIAMETER_MM = 104;
+    private final double ENCODER_TICKS_PER_REV = 537.7;
+    private final double TICKS_PER_MM = (ENCODER_TICKS_PER_REV / (WHEEL_DIAMETER_MM * Math.PI));
+    private final double TRACK_WIDTH_MM = 402;
 
 
     // Create a variable to set to the intake.
-    double intakePower = 0;
+    private double intakePower = 0;
 
     /*
      * Here we create a timer which we use in our drive function, and a timer to control the flow
@@ -113,8 +113,8 @@ public class StarterBotAuto extends OpMode
     private DcMotor rightBackDrive;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftIntakeServo = null;
-    private CRServo rightIntakeServo = null;
+    private CRServo leftFlowerServo = null;
+    private CRServo rightFlowerServo = null;
     private CRServo windmillServo = null;
 
     /*
@@ -170,8 +170,8 @@ public class StarterBotAuto extends OpMode
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftIntakeServo = hardwareMap.get(CRServo.class, "leftIntake");
-        rightIntakeServo = hardwareMap.get(CRServo.class, "rightIntake");
+        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlower");
+        rightFlowerServo = hardwareMap.get(CRServo.class, "rightFlower");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -184,7 +184,8 @@ public class StarterBotAuto extends OpMode
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftIntakeServo.setDirection(CRServo.Direction.REVERSE);
+        leftFlowerServo.setDirection(CRServo.Direction.REVERSE);
+        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
          * Here we reset the encoders on our drive motors before we start moving.
@@ -220,16 +221,9 @@ public class StarterBotAuto extends OpMode
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftIntakeServo.setPower(0);
-        rightIntakeServo.setPower(0);
+        leftFlowerServo.setPower(0);
+        rightFlowerServo.setPower(0);
         windmillServo.setPower(0);
-
-        /*
-         * Much like our drivetrain motors, we set the right intake servo to reverse so that both
-         * servos work to pull elements into the intake.
-         */
-        rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         // Tell the driver that initialization is complete.
         telemetry.addData("Status", "Initialized");
@@ -275,21 +269,21 @@ public class StarterBotAuto extends OpMode
                 }
                 break;
             case FIRST_DRIVE:
-                if(drive(DRIVE_SPEED, -96, DistanceUnit.INCH, 0)){//switch -85 back to -96 when testing auto or when auto is good
+                if(drive(DRIVE_SPEED, -96, DistanceUnit.INCH, 2)){//switch -85 back to -96 when testing auto or when auto is good
                     stopAndResetEncoders();
                     autoTimer.reset();
                     autonomousState=autonomousState.FIRST_ROTATE;
                 }
                 break;
             case FIRST_ROTATE:
-                if(rotate(ROTATE_SPEED, 135, AngleUnit.DEGREES, 0)){//will fix rotation later
+                if(rotate(ROTATE_SPEED, 135, AngleUnit.DEGREES, 2)){//will fix rotation later
                     stopAndResetEncoders();
                     autoTimer.reset();
                     autonomousState=autonomousState.SECOND_DRIVE;
                 }
                 break;
             case SECOND_DRIVE:
-                if(drive(DRIVE_SPEED, -46, DistanceUnit.INCH, 0)){
+                if(drive(DRIVE_SPEED, -46, DistanceUnit.INCH, 2)){
                     autonomousState=autonomousState.COMPLETE;
                 }
                 break;
