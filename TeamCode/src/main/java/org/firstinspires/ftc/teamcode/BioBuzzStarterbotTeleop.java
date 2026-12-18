@@ -32,6 +32,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 
 
 /*
@@ -60,8 +61,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
     private DcMotor rightBackDrive;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftFlowerServo = null;
-    private CRServo rightFlowerServo = null;
+    private Servo leftFlowerServo = null;
+    private Servo rightFlowerServo = null;
     private CRServo windmillServo = null;
 
     /*
@@ -77,7 +78,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      */
     private final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
     private final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
-    private final double FLOWER_POWER = 0.5;
+    private final double FLOWER_POSITION = 0.5;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -110,8 +111,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlower");
-        rightFlowerServo = hardwareMap.get(CRServo.class, "rightFlower");
+        leftFlowerServo = hardwareMap.get(Servo.class, "leftFlower");
+        rightFlowerServo = hardwareMap.get(Servo.class, "rightFlower");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -124,7 +125,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftFlowerServo.setDirection(CRServo.Direction.REVERSE);
+        leftFlowerServo.setDirection(Servo.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
@@ -152,8 +153,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftFlowerServo.setPower(0);
-        rightFlowerServo.setPower(0);
+        leftFlowerServo.setPosition(0);
+        rightFlowerServo.setPosition(0);
         windmillServo.setPower(0);
 
         /*
@@ -228,14 +229,11 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         intake.setPower(intakePower);
 
         if (gamepad1.a) {
-            leftFlowerServo.setPower(-FLOWER_POWER);
-            rightFlowerServo.setPower(-FLOWER_POWER);
+            leftFlowerServo.setPosition(-FLOWER_POSITION);
+            rightFlowerServo.setPosition(-FLOWER_POSITION);
         } else if (gamepad1.b) {
-            leftFlowerServo.setPower(FLOWER_POWER);
-            rightFlowerServo.setPower(FLOWER_POWER);
-        } else {
-            leftFlowerServo.setPower(0);
-            rightFlowerServo.setPower(0);
+            leftFlowerServo.setPosition(FLOWER_POSITION);
+            rightFlowerServo.setPosition(FLOWER_POSITION);
         }
 
         /*
