@@ -41,6 +41,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -113,8 +114,8 @@ public class StarterBotAuto extends OpMode
     private DcMotor rightBackDrive;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftFlowerServo = null;
-    private CRServo rightFlowerServo = null;
+    private Servo leftFlowerServo = null;
+    private Servo rightFlowerServo = null;
     private CRServo windmillServo = null;
 
     /*
@@ -170,8 +171,8 @@ public class StarterBotAuto extends OpMode
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlower");
-        rightFlowerServo = hardwareMap.get(CRServo.class, "rightFlower");
+        leftFlowerServo = hardwareMap.get(Servo.class, "leftFlower");
+        rightFlowerServo = hardwareMap.get(Servo.class, "rightFlower");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -184,7 +185,7 @@ public class StarterBotAuto extends OpMode
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftFlowerServo.setDirection(CRServo.Direction.REVERSE);
+        rightFlowerServo.setDirection(Servo.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
@@ -221,8 +222,8 @@ public class StarterBotAuto extends OpMode
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftFlowerServo.setPower(0);
-        rightFlowerServo.setPower(0);
+        leftFlowerServo.setPosition(0);
+        rightFlowerServo.setPosition(0);
         windmillServo.setPower(0);
 
         // Tell the driver that initialization is complete.

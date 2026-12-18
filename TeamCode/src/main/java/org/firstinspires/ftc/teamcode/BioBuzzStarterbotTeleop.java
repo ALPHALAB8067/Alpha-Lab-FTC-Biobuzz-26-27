@@ -78,7 +78,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
      */
     private final int LAUNCHER_TARGET_VELOCITY = 1300; //1300=~2786RPM
     private final int LAUNCHER_MIN_VELOCITY = 1250; //1250=~2679RPM
-    private final double FLOWER_POSITION = 0.5;
+    private final double FLOWER_POSITION = 0.3;
 
     /*
      * These two variables store the power we need to apply to the motors. In other cases, we may
@@ -125,7 +125,7 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftFlowerServo.setDirection(Servo.Direction.REVERSE);
+        rightFlowerServo.setDirection(Servo.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
@@ -229,8 +229,8 @@ public class BioBuzzStarterbotTeleop extends OpMode {
         intake.setPower(intakePower);
 
         if (gamepad1.a) {
-            leftFlowerServo.setPosition(-FLOWER_POSITION);
-            rightFlowerServo.setPosition(-FLOWER_POSITION);
+            leftFlowerServo.setPosition(0);
+            rightFlowerServo.setPosition(0);
         } else if (gamepad1.b) {
             leftFlowerServo.setPosition(FLOWER_POSITION);
             rightFlowerServo.setPosition(FLOWER_POSITION);
