@@ -41,6 +41,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -78,6 +79,8 @@ public class AutoSimple extends OpMode
      */
     private final int LAUNCHER_TARGET_VELOCITY = 1300;//was 1300
     private final int LAUNCHER_MIN_VELOCITY = 1250;//was 1250
+    private final double FLOWER_POSITION = 0.3;
+    private final double FLOWER_INITIAL = -0.075;
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -113,8 +116,8 @@ public class AutoSimple extends OpMode
     private DcMotor rightBackDrive;
     private DcMotorEx launcher = null;
     private DcMotor intake = null;
-    private CRServo leftFlowerServo = null;
-    private CRServo rightFlowerServo = null;
+    private Servo leftFlowerServo = null;
+    private Servo rightFlowerServo = null;
     private CRServo windmillServo = null;
 
     /*
@@ -168,8 +171,8 @@ public class AutoSimple extends OpMode
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotorEx.class, "launcher");
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
-        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlower");
-        rightFlowerServo = hardwareMap.get(CRServo.class, "rightFlower");
+        leftFlowerServo = hardwareMap.get(Servo.class, "leftFlower");
+        rightFlowerServo = hardwareMap.get(Servo.class, "rightFlower");
 
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
@@ -182,7 +185,7 @@ public class AutoSimple extends OpMode
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
-        leftFlowerServo.setDirection(CRServo.Direction.REVERSE);
+        leftFlowerServo.setDirection(Servo.Direction.REVERSE);
         windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /*
@@ -219,8 +222,8 @@ public class AutoSimple extends OpMode
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftFlowerServo.setPower(0);
-        rightFlowerServo.setPower(0);
+        leftFlowerServo.setPosition(FLOWER_INITIAL);
+        rightFlowerServo.setPosition(FLOWER_INITIAL);
         windmillServo.setPower(0);
 
         // Tell the driver that initialization is complete.

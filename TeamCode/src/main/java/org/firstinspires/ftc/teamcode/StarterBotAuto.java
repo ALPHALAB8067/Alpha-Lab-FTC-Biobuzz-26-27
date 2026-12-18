@@ -79,6 +79,8 @@ public class StarterBotAuto extends OpMode
      */
     private final int LAUNCHER_TARGET_VELOCITY = 1300;//was 1300
     private final int LAUNCHER_MIN_VELOCITY = 1250;//was 1250
+    private final double FLOWER_POSITION = 0.3;
+    private final double FLOWER_INITIAL = -0.075;
 
     /*
      * Here we capture a few variables used in driving the robot. DRIVE_SPEED and ROTATE_SPEED
@@ -222,8 +224,8 @@ public class StarterBotAuto extends OpMode
         /*
          * set Feeders to an initial value to initialize the servo controller
          */
-        leftFlowerServo.setPosition(0);
-        rightFlowerServo.setPosition(0);
+        leftFlowerServo.setPosition(FLOWER_INITIAL);
+        rightFlowerServo.setPosition(FLOWER_INITIAL);
         windmillServo.setPower(0);
 
         // Tell the driver that initialization is complete.
